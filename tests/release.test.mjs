@@ -60,6 +60,9 @@ test('test sessions are hidden and use --practice; exercise sessions use public 
     for (const i of [2, 4]) {
       assert.equal(raw[key].stageCommands[i], 'python grade.py --practice');
       assert.match(raw[key].stages[i].evaluation.label, /HIDDEN|비공개/);
+      // This repository is public: the new rule of a test is announced in class, never written here.
+      assert.match(raw[key].stages[i].tagline, /announced in class|수업에서 공개/);
+      assert.match(raw[key].stages[i].evaluation.text, /20/);
     }
     for (const i of [0, 1, 3]) {
       assert.equal(raw[key].stageCommands[i], 'python grade.py');
