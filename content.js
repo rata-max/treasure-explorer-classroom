@@ -1,11 +1,11 @@
 // Set these switches to true immediately before releasing each assignment.
 // Locked ZIPs are excluded from the deployed Pages artifact.
 window.RELEASES = {
-  "week1_tuesday": true,
-  "week1_thursday": true,
-  "week2_tuesday": true,
-  "week2_thursday": true,
-  "week3_tuesday":true
+  "week1_tuesday": false,
+  "week1_thursday": false,
+  "week2_tuesday": false,
+  "week2_thursday": false,
+  "week3_tuesday": false
 };
 
 window.SITE_CONTENT = {
