@@ -15,11 +15,11 @@ window.SITE_CONTENT = {
   "subtitle": "Collect. Return.",
   "description": "Five sessions, five different problems. Exercises (W1 Tue/Thu, W2 Thu) use public maps; tests (W2 Tue, W3 Tue) use hidden maps and written questions. Teams of two, no AI, 180 minutes per session.",
   "labHours": "3H",
-  "initialEnergy": "MAP",
+  "initialEnergy": "PER MAP",
   "submission": "student_policy.py",
   "pythonVersion": "Python 3.11+",
-  "command": "python -m treasure_explorer --map maps/first_treasures.json --agent agent.py --view",
-  "scoreFormula": "50 EXIT BONUS + TREASURE + ENERGY LEFT - 5 INVALID",
+  "command": "python -m treasure_explorer --map maps/<map name>.json --agent agent.py --view",
+  "scoreFormula": "50 EXIT BONUS + TREASURE + ENERGY LEFT",
   "noExitRule": "NO EXIT, NO SCORE",
   "missionLabel": "01 / MISSION",
   "missionTitle": "Read the map, then plan.",
@@ -63,63 +63,36 @@ window.SITE_CONTENT = {
       "text": "Normal 1 · Mud 4 · Water 7 (from W2 Thursday) · Collect 1. Energy left at the exit is added to the score."
     }
   ],
-  "schedule": [
-    [
-      "00:00",
-      "Inspect",
-      "Read the README and grading contract; run release checks."
-    ],
-    [
-      "00:20",
-      "Implement",
-      "Implement a working policy and inspect public scores."
-    ],
-    [
-      "01:20",
-      "Break",
-      "10 minutes."
-    ],
-    [
-      "01:30",
-      "Improve",
-      "Watch a run with --view, find where points are lost, improve your method."
-    ],
-    [
-      "02:10",
-      "Measure",
-      "Run every map, compare with the reference scores."
-    ],
-    [
-      "02:40",
-      "Check",
-      "Run grade.py (exercises) or grade.py --practice (tests), then submit student_policy.py."
-    ]
-  ],
   "rubric": [
     [
       "W1 TUE",
       "Public maps · Basic 60 + challenge 40",
-      "Orientation. Six public maps made of corridors without branches, no search algorithm: read the map, walk a corridor, choose the best one. Each map: escape 50% + B/T improvement 50%."
+      "Orientation. Six public maps made of corridors without branches, no search algorithm: read the map, walk a corridor, choose the best one. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%."
     ],
     [
       "W1 THU",
       "Public maps · Basic 60 + challenge 40",
-      "Exercise. Seven public maps with up to 8 treasures: write BFS, then design how to choose the treasures and their order (a starter that loses points is given). Each map: escape 50% + B/T improvement 50%."
+      "Exercise. Seven public maps with up to 8 treasures: write BFS, then design how to choose the treasures and their order (a starter that loses points is given). Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%."
     ],
     [
       "W2 TUE",
       "Test 1 · Hidden maps 80 + questions 20",
-      "The new rule is announced that day. Only the instructor's hidden maps count; the public maps are practice. Each map: escape 50% + B/T improvement 50%; basic 60 + challenge 40, then x 0.8. The TA grades the written questions."
+      "The new rule is announced that day. Only the instructor's hidden maps count; the public maps are practice. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%; basic 60 + challenge 40, then x 0.8. The TA grades the written questions."
     ],
     [
       "W2 THU",
       "Public maps · Basic 60 + challenge 40",
-      "Exercise. Eight public maps with mud (4) and water (7): write Dijkstra, then find a good plan. Challenge maps have 27 to 32 treasures, too many to compare every plan, so a better method scores more. Each map: escape 50% + B/T improvement 50%."
+      "Exercise. Eight public maps with mud (4) and water (7): write Dijkstra, then find a good plan. Challenge maps have 29 to 31 treasures, too many to compare every plan, so a better method scores more. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%."
     ],
     [
       "W3 TUE",
       "Test 2 · Hidden maps 80 + questions 20",
-      "The new rule is announced that day. 10% of the overall course grade. Only the instructor's hidden maps count; the public maps are practice. Each map: escape 50% + B/T improvement 50%; basic 60 + challenge 40, then x 0.8. The TA grades the written questions."
+      "The new rule is announced that day. 10% of the overall course grade. Only the instructor's hidden maps count; the public maps are practice. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%; basic 60 + challenge 40, then x 0.8. The TA grades the written questions."
+    ],
+    [
+      "W3 THU",
+      "Final presentation · 5% of the course grade",
+      "15 to 20 minutes per team, then questions: how your solution is built, your key decisions, what you used from earlier sessions, a comparison of methods, one failure case, and what each member did. The date and the slide format are announced on the LMS. The course weights of all sessions are in the rulebook, section 06."
     ]
   ],
   "submissionRules": [
@@ -131,7 +104,7 @@ window.SITE_CONTENT = {
   ],
   "integrityRules": [
     "Work in a team of two. Do not share code with other teams.",
-    "Use the current introduction and distributed API/specification. No Week 6/7 materials, AI or web searches.",
+    "Use only the introduction and the specification/API of the current session. No Week 6/7 materials, AI or web searches.",
     "Do not copy from earlier code of THIS project (your own team's included) kept open beside you. Recalling the ideas and writing the code again is allowed.",
     "AI code completion (Copilot, IntelliCode, Cursor, ...) counts as AI. Open the extracted session folder itself in VS Code: its .vscode/settings.json switches completion off. Do not change it.",
     "Do not publish answers before grading ends, or identify maps/seeds through hardcoding or side channels."
@@ -204,7 +177,7 @@ window.SITE_CONTENT = {
       "evaluation": {
         "label": "HIDDEN SCORE",
         "title": "Hidden maps 80 + written questions 20.",
-        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice."
+        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice."
       }
     },
     {
@@ -219,7 +192,7 @@ window.SITE_CONTENT = {
       "objectives": [
         "dijkstra_distances: the heap and the loop are given; the neighbour updates (TERRAIN_COST) are yours.",
         "plan_cost: the same frame as on Week 1 Thursday.",
-        "choose_targets: the starter (nearest treasure first) works and gives about 57 points. Try an idea, measure it with grade.py, keep it if the grade goes up."
+        "choose_targets: once plan_cost and dijkstra_distances are done, the starter (nearest treasure first) gives about 57 points. Try an idea, measure it with grade.py, keep it if the grade goes up."
       ],
       "deliverables": [
         "student_policy.py"
@@ -251,7 +224,7 @@ window.SITE_CONTENT = {
       "evaluation": {
         "label": "HIDDEN SCORE",
         "title": "Hidden maps 80 + written questions 20.",
-        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice. 10% of the overall course grade; the Thursday presentation is a separate 5%."
+        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice. 10% of the overall course grade; the Thursday presentation is a separate 5%."
       }
     }
   ],
@@ -280,7 +253,7 @@ window.SITE_CONTENT = {
     ],
     [
       "Entering mud costs 4 and water 7, so the route with the fewest steps is not always the cheapest.",
-      "Challenge maps have 27 to 32 treasures: no program can check every plan. A better method scores more.",
+      "Challenge maps have 29 to 31 treasures: no program can check every plan. A better method scores more.",
       "10 seconds per map, and 0 points above that. You may measure the time with time.perf_counter(); stop after 7 or 8 seconds.",
       "Use one generic student_policy.py for all maps; no hardcoded map identification.",
       "Official grade: grade.py. No hidden maps.",
@@ -315,11 +288,11 @@ window.SITE_CONTENT_KO = {
   "subtitle": "수집하라. 귀환하라.",
   "description": "다섯 회차, 서로 다른 다섯 문제입니다. 연습 회차(1주차 화·목, 2주차 목)는 공개 맵, 테스트 회차(2주차 화, 3주차 화)는 비공개 맵과 서술 문제로 평가합니다. 2인 팀, AI 금지, 회차당 180분입니다.",
   "labHours": "3H",
-  "initialEnergy": "MAP",
+  "initialEnergy": "맵마다",
   "submission": "student_policy.py",
   "pythonVersion": "Python 3.11+",
-  "command": "python -m treasure_explorer --map maps/first_treasures.json --agent agent.py --view",
-  "scoreFormula": "50 출구 보너스 + 보물 가치 + 남은 에너지 - 5 × 무효 행동",
+  "command": "python -m treasure_explorer --map maps/<맵 이름>.json --agent agent.py --view",
+  "scoreFormula": "50 출구 보너스 + 보물 가치 + 남은 에너지",
   "noExitRule": "출구 미도달 시 점수 없음",
   "missionLabel": "01 / 임무",
   "missionTitle": "지도를 읽고, 계획을 세우고.",
@@ -350,7 +323,7 @@ window.SITE_CONTENT_KO = {
     {
       "number": "규칙 01",
       "title": "매번 다른 문제입니다",
-      "text": "1주차 화요일은 지도를 읽고 통로 걷기, 1주차 목요일은 보물 최대 8개를 어떤 순서로 주울지, 2주차 목요일은 진흙·물과 보물 약 30개입니다. 두 테스트에는 새 규칙이 더해지며, 그 규칙은 당일 공개합니다."
+      "text": "1주차 화요일은 지도를 읽고 통로 걷기, 1주차 목요일은 보물 최대 8개 중 어떤 것을 어떤 순서로 주울지, 2주차 목요일은 진흙·물과 보물 약 30개입니다. 두 테스트에는 새 규칙이 더해지며, 그 규칙은 당일 공개합니다."
     },
     {
       "number": "규칙 02",
@@ -363,63 +336,36 @@ window.SITE_CONTENT_KO = {
       "text": "일반 1 · 진흙 4 · 물 7(2주차 목요일부터) · 수집 1. 출구에서 남은 에너지가 점수에 더해집니다."
     }
   ],
-  "schedule": [
-    [
-      "00:00",
-      "점검",
-      "README·채점 규약을 읽고 배포 검증 실행."
-    ],
-    [
-      "00:20",
-      "구현",
-      "작동하는 정책을 구현하고 공개 score 확인."
-    ],
-    [
-      "01:20",
-      "휴식",
-      "10분."
-    ],
-    [
-      "01:30",
-      "개선",
-      "--view로 어디서 점수를 잃는지 찾고 방법을 고칩니다."
-    ],
-    [
-      "02:10",
-      "측정",
-      "모든 맵 실행, 기준 점수와 비교."
-    ],
-    [
-      "02:40",
-      "제출 점검",
-      "연습 회차는 grade.py, 테스트 회차는 grade.py --practice로 확인 후 student_policy.py를 제출합니다."
-    ]
-  ],
   "rubric": [
     [
       "W1 TUE",
       "공개 맵 · 기본 60 + 도전 40",
-      "OT. 갈림길 없는 통로로 된 공개 맵 6개이고 탐색 알고리즘은 없습니다. 지도를 읽고, 통로를 걷고, 가장 좋은 통로를 고릅니다. 각 맵: 탈출 50% + B·T 개선 50%."
+      "OT. 갈림길 없는 통로로 된 공개 맵 6개이고 탐색 알고리즘은 없습니다. 지도를 읽고, 통로를 걷고, 가장 좋은 통로를 고릅니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%."
     ],
     [
       "W1 THU",
       "공개 맵 · 기본 60 + 도전 40",
-      "연습. 보물이 최대 8개인 공개 맵 7개: BFS를 작성하고, 어떤 보물을 어떤 순서로 주울지 고르는 방법을 직접 설계합니다(점수를 잃는 시작 코드 제공). 각 맵: 탈출 50% + B·T 개선 50%."
+      "연습. 보물이 최대 8개인 공개 맵 7개: BFS를 작성하고, 어떤 보물을 어떤 순서로 주울지 고르는 방법을 직접 설계합니다(점수를 잃는 시작 코드 제공). 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%."
     ],
     [
       "W2 TUE",
       "테스트 1 · 비공개 맵 80 + 서술 20",
-      "새 규칙은 당일 공개합니다. 교수자의 비공개 맵만 반영하며 공개 맵은 연습용입니다. 각 맵: 탈출 50% + B·T 개선 50%, 기본 60 + 도전 40에 0.8을 곱합니다. 서술 문제는 조교가 채점합니다."
+      "새 규칙은 당일 공개합니다. 교수자의 비공개 맵만 반영하며 공개 맵은 연습용입니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%, 기본 60 + 도전 40에 0.8을 곱합니다. 서술 문제는 조교가 채점합니다."
     ],
     [
       "W2 THU",
       "공개 맵 · 기본 60 + 도전 40",
-      "연습. 진흙(4)·물(7)이 있는 공개 맵 8개: Dijkstra를 작성하고 좋은 계획을 찾습니다. 도전 맵은 보물이 27~32개라 모든 계획을 비교할 수 없고, 더 좋은 방법이 더 높은 점수를 받습니다. 각 맵: 탈출 50% + B·T 개선 50%."
+      "연습. 진흙(4)·물(7)이 있는 공개 맵 8개: Dijkstra를 작성하고 좋은 계획을 찾습니다. 도전 맵은 보물이 29~31개라 모든 계획을 비교할 수 없고, 더 좋은 방법이 더 높은 점수를 받습니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%."
     ],
     [
       "W3 TUE",
       "테스트 2 · 비공개 맵 80 + 서술 20",
-      "새 규칙은 당일 공개합니다. 전체 성적의 10%입니다. 교수자의 비공개 맵만 반영하며 공개 맵은 연습용입니다. 각 맵: 탈출 50% + B·T 개선 50%, 기본 60 + 도전 40에 0.8을 곱합니다. 서술 문제는 조교가 채점합니다."
+      "새 규칙은 당일 공개합니다. 전체 성적의 10%입니다. 교수자의 비공개 맵만 반영하며 공개 맵은 연습용입니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%, 기본 60 + 도전 40에 0.8을 곱합니다. 서술 문제는 조교가 채점합니다."
+    ],
+    [
+      "W3 THU",
+      "최종 발표 · 전체 성적의 5%",
+      "팀마다 15~20분 발표 후 질문을 받습니다. 풀이의 구조, 중요한 결정, 앞 회차에서 이어 쓴 것, 방법 비교, 실패 사례 하나, 팀원별 기여를 담습니다. 날짜와 슬라이드 형식은 LMS로 알립니다. 회차별 성적 비중은 규칙집 06에 있습니다."
     ]
   ],
   "submissionRules": [
@@ -434,7 +380,7 @@ window.SITE_CONTENT_KO = {
     "당회차 소개 자료와 배포 명세·API만 참고합니다. 기존 Week 6·7 자료·AI·웹 검색은 금지합니다.",
     "이번 프로젝트의 이전 회차 코드(우리 팀 코드 포함)를 옆에 띄워 놓고 보면서 옮겨 쓰는 것은 금지합니다. 배운 개념을 떠올려 새로 작성하는 것은 괜찮습니다.",
     "AI 자동완성(Copilot, IntelliCode, Cursor 등)도 AI입니다. 압축을 푼 회차 폴더 자체를 VS Code로 열면 .vscode/settings.json이 자동완성을 끕니다. 이 설정을 바꾸지 마세요.",
-    "채점 전 답안 공개, 맵·좌표·시드 하드코딩과 사이드 채널 이용은 금지합니다."
+    "채점이 끝나기 전 답안 공개, 맵·좌표·시드 하드코딩과 사이드 채널 이용은 금지합니다."
   ],
   "stages": [
     {
@@ -504,7 +450,7 @@ window.SITE_CONTENT_KO = {
       "evaluation": {
         "label": "비공개 score 평가",
         "title": "비공개 맵 80점 + 서술 문제 20점.",
-        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다."
+        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다."
       }
     },
     {
@@ -519,7 +465,7 @@ window.SITE_CONTENT_KO = {
       "objectives": [
         "dijkstra_distances: 힙과 반복문 틀이 주어지고, 이웃 칸 처리(TERRAIN_COST)를 직접 작성합니다.",
         "plan_cost: 1주차 목요일과 같은 틀입니다.",
-        "choose_targets: 시작 코드(가장 가까운 보물부터)가 이미 동작하고 약 57점을 받습니다. 아이디어를 하나 넣고, grade.py로 재고, 점수가 오르면 남기세요."
+        "choose_targets: 위의 두 함수를 끝내면 시작 코드(가장 가까운 보물부터)만으로 약 57점입니다. 아이디어를 하나 넣고, grade.py로 재고, 점수가 오르면 남기세요."
       ],
       "deliverables": [
         "student_policy.py"
@@ -551,7 +497,7 @@ window.SITE_CONTENT_KO = {
       "evaluation": {
         "label": "비공개 score 평가",
         "title": "비공개 맵 80점 + 서술 문제 20점.",
-        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다. 전체 성적의 10%이며 목요일 발표는 별도 5%입니다."
+        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다. 전체 성적의 10%이며 목요일 발표는 별도 5%입니다."
       }
     }
   ],
@@ -580,7 +526,7 @@ window.SITE_CONTENT_KO = {
     ],
     [
       "진흙은 4, 물은 7이 들어서 걸음 수가 가장 적은 길이 가장 싼 길은 아닙니다.",
-      "도전 맵은 보물 27~32개: 어떻게 짜도 모든 계획을 볼 수 없습니다. 더 좋은 방법이 더 높은 점수를 받습니다.",
+      "도전 맵은 보물 29~31개: 어떻게 짜도 모든 계획을 볼 수 없습니다. 더 좋은 방법이 더 높은 점수를 받습니다.",
       "맵마다 10초이고 넘기면 0점입니다. time.perf_counter()로 시간을 재도 되며, 7~8초 안에 끝내세요.",
       "모든 맵에 같은 student_policy.py를 사용합니다. 맵 식별 하드코딩 금지.",
       "공식 성적은 grade.py. 비공개 맵 없음.",

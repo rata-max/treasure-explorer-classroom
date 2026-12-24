@@ -98,6 +98,22 @@ test('flipping one content.js flag publishes exactly one additional ZIP', () => 
   assert.equal(fs.readdirSync(path.join(output, 'dist')).length, 2);
 });
 
+test('404 page links work from every address of the project site', () => {
+  const page = fs.readFileSync(path.join(ROOT, '404.html'), 'utf8');
+  for (const [, href] of page.matchAll(/href="([^"]+)"/g)) assert.match(href, /^\/treasure-explorer-classroom\//);
+});
+
+test('locked stages show no score command and both languages have the same parts', () => {
+  const { output } = build(site(Object.fromEntries(IDS.map(id => [id, false]))));
+  const data = publicData(output);
+  assert.ok(data.SITE_CONTENT.stageCommands.every(command => command === ''));
+  assert.match(fs.readFileSync(path.join(output, 'index.html'), 'utf8'), /stageCommands\[i\]\?/);
+  assert.deepEqual(Object.keys(data.SITE_CONTENT), Object.keys(data.SITE_CONTENT_KO));
+  for (const key of ['rubric', 'rules', 'submissionRules', 'integrityRules']) {
+    assert.equal(data.SITE_CONTENT[key].length, data.SITE_CONTENT_KO[key].length, key);
+  }
+});
+
 test('all locked publishes no ZIP and no dist folder', () => {
   const { output, manifest } = build(site(Object.fromEntries(IDS.map(id => [id, false]))));
   assert.deepEqual(manifest.published, []);

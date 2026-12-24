@@ -60,9 +60,9 @@ export function buildSite({ source, output = path.join(ROOT, '_site'), root = RO
       stage.objectives = [];
       stage.deliverables = [];
       stage.focus = '';
-      stage.tagline = ko ? '수업 전에 공개됩니다.' : 'Opens before its class.';
+      stage.tagline = ko ? '수업 당일에 공개됩니다.' : 'Opens on the day of the class.';
       stage.evaluation = { label: ko ? '잠김' : 'LOCKED', title: ko ? '아직 공개되지 않은 과제입니다.' : 'This assignment is not released yet.', text: '' };
-      content.stageRules[i] = [ko ? '수업 전에 공개됩니다.' : 'Opens before its class.'];
+      content.stageRules[i] = [ko ? '수업 당일에 공개됩니다.' : 'Opens on the day of the class.'];
       content.stageCommands[i] = '';
     });
     publicWindow[language] = content;
