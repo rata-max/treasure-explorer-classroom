@@ -6,7 +6,7 @@
   <p><span class="en">PROJECT-WIDE CONTRACT</span><span class="ko">프로젝트 전체 계약</span></p>
   <h1><span class="en">Treasure Explorer Rulebook</span><span class="ko">Treasure Explorer 규칙집</span></h1>
   <p><span class="en">These rules apply to every session. A test adds a new rule that is announced that day; where the README of that day says something else, the README counts.</span><span class="ko">이 규칙은 모든 회차에 적용됩니다. 테스트 회차에는 새 규칙이 더해지고 당일 공개합니다. 그날의 README가 이 페이지와 다르면 README를 따릅니다.</span></p>
-  <div class="focusTag"><span class="en">ONE STAGE · ONE GENERIC AGENT · MANY MAPS</span><span class="ko">하나의 단계 · 하나의 범용 에이전트 · 다수의 맵</span></div>
+  <div class="focusTag"><span class="en">ONE SESSION · ONE GENERIC AGENT · MANY MAPS</span><span class="ko">하나의 회차 · 하나의 범용 에이전트 · 다수의 맵</span></div>
 </div></header>
 
 <section class="hiddenEval">
@@ -16,13 +16,14 @@
 </section>
 
 <section class="contract">
-  <p class="sectionCode"><span class="en">00 / RUNNING A STAGE</span><span class="ko">00 / 단계 실행</span></p>
+  <p class="sectionCode"><span class="en">00 / RUNNING A SESSION</span><span class="ko">00 / 회차 실행</span></p>
   <h2><span class="en">One file, many independent runs.</span><span class="ko">하나의 파일, 여러 독립 실행.</span></h2>
   <div class="contractGrid">
     <div>
       <h3><span class="en">Folder and single-map command</span><span class="ko">폴더 및 단일 맵 명령</span></h3>
       <ul>
-        <li><span class="en">Extract the stage ZIP and open the folder containing <code>agent.py</code>, <code>maps/</code>, and <code>treasure_explorer/</code>.</span><span class="ko">단계 ZIP을 압축 해제하고, <code>agent.py</code>, <code>maps/</code>, <code>treasure_explorer/</code>가 있는 폴더를 여세요.</span></li>
+        <li><span class="en">You need Python 3.11 or later and VS Code with Microsoft's Python extension.</span><span class="ko">Python 3.11 이상과 VS Code, Microsoft의 Python 확장이 필요합니다.</span></li>
+        <li><span class="en">Extract the session ZIP and open the folder containing <code>agent.py</code>, <code>maps/</code>, and <code>treasure_explorer/</code>.</span><span class="ko">회차 ZIP을 압축 해제하고, <code>agent.py</code>, <code>maps/</code>, <code>treasure_explorer/</code>가 있는 폴더를 여세요.</span></li>
         <li><span class="en">Run <code>python -m treasure_explorer --map maps/&lt;map-file&gt;.json --agent agent.py --view</code>.</span><span class="ko"><code>python -m treasure_explorer --map maps/&lt;맵 파일&gt;.json --agent agent.py --view</code>를 실행하세요.</span></li>
         <li><span class="en">If <code>python</code> is not found, use <code>py</code> (Windows) or <code>python3</code> (macOS).</span><span class="ko"><code>python</code> 명령이 없다고 나오면 <code>py</code>(Windows)나 <code>python3</code>(macOS)를 쓰세요.</span></li>
         <li><span class="en">Change only the value following <code>--map</code> to test another map.</span><span class="ko">다른 맵을 테스트하려면 <code>--map</code> 뒤의 값만 바꾸세요.</span></li>
@@ -52,7 +53,7 @@
         <li><span class="en">Reach the exit within the energy budget.</span><span class="ko">에너지 예산 내에 출구에 도달하세요.</span></li>
         <li><span class="en">Collect valuable treasure without sacrificing a safe exit.</span><span class="ko">안전한 출구 경로를 희생하지 않고 가치 있는 보물을 수집하세요.</span></li>
         <li><span class="en">Spend no energy you do not need: energy left at the exit is part of the score.</span><span class="ko">필요 없는 에너지를 쓰지 마세요. 출구에서 남은 에너지가 점수에 더해집니다.</span></li>
-        <li><span class="en">Generalize across every map in the stage.</span><span class="ko">단계의 모든 맵에 범용적으로 대응하세요.</span></li>
+        <li><span class="en">Generalize across every map in the session.</span><span class="ko">회차의 모든 맵에 범용적으로 대응하세요.</span></li>
       </ul>
     </div>
     <div>
@@ -136,7 +137,7 @@
     <div>
       <h3><span class="en">Prohibited access</span><span class="ko">금지된 접근</span></h3>
       <ul>
-        <li><span class="en">No access to original maps, hidden maps, seeds, or engine internals</span><span class="ko">원본 맵, 숨겨진 맵, 시드, 엔진 내부에 접근 금지</span></li>
+        <li><span class="en">No access to original maps, hidden maps, seeds, or engine internals</span><span class="ko">원본 맵, 비공개 맵, 시드, 엔진 내부에 접근 금지</span></li>
         <li><span class="en">No file discovery, networking, subprocesses, or environment probing</span><span class="ko">파일 탐색, 네트워크, 서브프로세스, 환경 탐지 금지</span></li>
         <li><span class="en">No reflection or side channels intended to recover hidden state</span><span class="ko">숨겨진 상태를 복원하기 위한 리플렉션 또는 사이드 채널 금지</span></li>
         <li><span class="en">No information sharing between evaluation runs</span><span class="ko">평가 실행 간 정보 공유 금지</span></li>
@@ -152,8 +153,8 @@
     <div>
       <h3><span class="en">One generic agent</span><span class="ko">하나의 범용 에이전트</span></h3>
       <ul>
-        <li><span class="en">Run with <code>--agent agent.py</code>, but edit and submit only <code>student_policy.py</code> from the released stage package.</span><span class="ko">실행은 <code>--agent agent.py</code>로 하지만, 수정·제출하는 파일은 배포된 단계 패키지의 <code>student_policy.py</code> 하나입니다.</span></li>
-        <li><span class="en">The evaluator loads that same file independently for every map in the stage.</span><span class="ko">평가기는 단계의 모든 맵에 대해 동일한 파일을 독립적으로 로드합니다.</span></li>
+        <li><span class="en">Run with <code>--agent agent.py</code>, but edit and submit only <code>student_policy.py</code> from the released session package.</span><span class="ko">실행은 <code>--agent agent.py</code>로 하지만, 수정·제출하는 파일은 배포된 회차 패키지의 <code>student_policy.py</code> 하나입니다.</span></li>
+        <li><span class="en">The evaluator loads that same file independently for every map in the session.</span><span class="ko">평가기는 회차의 모든 맵에 대해 동일한 파일을 독립적으로 로드합니다.</span></li>
         <li><span class="en">Do not branch on filenames, titles, seeds, dimensions used as fingerprints, or memorized layouts.</span><span class="ko">파일 이름, 제목, 시드, 지문으로 사용되는 크기, 또는 기억된 레이아웃으로 분기하지 마세요.</span></li>
         <li><span class="en">Using the grid's dimensions and contents as ordinary algorithm inputs is allowed.</span><span class="ko">격자의 크기와 내용을 일반적인 알고리즘 입력으로 사용하는 것은 허용됩니다.</span></li>
       </ul>
@@ -165,8 +166,8 @@
         <li><span class="en">Submit it on the LMS before the end of that day's class. This also applies to the exercises, although they are not graded. The slides of the final presentation are submitted on the LMS too.</span><span class="ko">당일 강의시간 안에 LMS에 제출하세요. 연습 회차는 성적에 들어가지 않지만 똑같이 제출합니다. 최종 발표 슬라이드도 LMS에 제출합니다.</span></li>
         <li><span class="en">Keep the function names and arguments. You may add your own helper functions.</span><span class="ko">함수 이름과 인자는 그대로 두세요. 필요한 보조 함수는 추가해도 됩니다.</span></li>
         <li><span class="en">Do not modify the engine, maps, runner, tests, grader or <code>grading.json</code>; evaluation uses clean official copies.</span><span class="ko">엔진, 맵, 러너, 테스트, 채점기, <code>grading.json</code>은 수정하지 마세요. 평가는 공식 원본을 사용합니다.</span></li>
-        <li><span class="en">Use Python 3.11+ and the standard library only unless a stage explicitly states otherwise.</span><span class="ko">단계에서 명시하지 않는 한 Python 3.11+ 표준 라이브러리만 사용하세요.</span></li>
-        <li><span class="en">Each stage README lists its TODOs, its maps (basic or challenge) and their limits.</span><span class="ko">회차별 TODO, 맵(기본·도전)과 그 상한은 각 회차 README에 있습니다.</span></li>
+        <li><span class="en">Use Python 3.11+ and the standard library only unless a session explicitly states otherwise.</span><span class="ko">회차에서 명시하지 않는 한 Python 3.11+ 표준 라이브러리만 사용하세요.</span></li>
+        <li><span class="en">Each session README lists its TODOs, its maps (basic or challenge) and their limits.</span><span class="ko">회차별 TODO, 맵(기본·도전)과 그 상한은 각 회차 README에 있습니다.</span></li>
       </ul>
     </div>
   </div>
@@ -181,7 +182,7 @@
       <ul>
         <li><span class="en">Every run has at most 500 turns. Each map must finish within 10 seconds, policy loading included; a map over 10 seconds scores 0.</span><span class="ko">실행은 최대 500턴입니다. 맵마다 정책 로딩을 포함해 10초 안에 끝나야 하며, 10초를 넘긴 맵은 0점입니다.</span></li>
         <li><span class="en">Only <code>grade.py</code> stops a map after 10 seconds. The viewer and <code>learning_checks.py</code> do not: press Ctrl+C if they never end.</span><span class="ko">10초가 지나면 멈추는 것은 <code>grade.py</code>뿐입니다. 뷰어와 <code>learning_checks.py</code>는 멈추지 않으니, 끝나지 않으면 Ctrl+C를 누르세요.</span></li>
-        <li><span class="en">Any later per-action, total-runtime, or memory limit must be stated on that stage page before release.</span><span class="ko">이후 행동별·전체 런타임·메모리 제한은 해당 단계 페이지에서 배포 전에 명시됩니다.</span></li>
+        <li><span class="en">Any later per-action, total-runtime, or memory limit must be stated on that session page before release.</span><span class="ko">이후 행동별·전체 런타임·메모리 제한은 해당 회차 페이지에서 배포 전에 명시됩니다.</span></li>
         <li><span class="en">Viewer delay is display time and is not part of algorithm performance.</span><span class="ko">뷰어 지연은 표시 시간이며 알고리즘 성능에 포함되지 않습니다.</span></li>
       </ul>
     </div>
@@ -204,10 +205,10 @@
   <ul>
     <li><span class="en">Work in a team of two. Do not share solution code with other teams.</span><span class="ko">2인 팀으로 진행하며 다른 팀과 답안 코드를 공유하지 마세요.</span></li>
     <li><span class="en">Do not publish a complete solution before grading ends.</span><span class="ko">채점이 끝나기 전에 완전한 솔루션을 게시하지 마세요.</span></li>
-    <li><span class="en">Do not extract, share, or identify hidden maps and seeds.</span><span class="ko">숨겨진 맵과 시드를 추출, 공유, 식별하지 마세요.</span></li>
-    <li><span class="en">Use only this session's introduction and its distributed specification/API. No Week 6/7 materials, AI or web searches. Do not copy from earlier code of this project (your own team's included) kept open beside you; recalling the ideas and writing the code again is allowed.</span><span class="ko">당회차 소개 자료와 배포 명세·API만 참고합니다. 기존 Week 6·7 자료·AI·웹 검색은 금지합니다. 이번 프로젝트의 이전 회차 코드(우리 팀 코드 포함)를 옆에 띄워 놓고 옮겨 쓰는 것은 금지하며, 배운 개념을 떠올려 새로 작성하는 것은 괜찮습니다.</span></li>
+    <li><span class="en">Do not extract, share, or identify hidden maps and seeds.</span><span class="ko">비공개 맵과 시드를 추출, 공유, 식별하지 마세요.</span></li>
+    <li><span class="en">Use only the class slides, the README, the guides and the docstrings of the current session. No Week 6/7 materials, AI or web searches. Do not copy from earlier code of this project (your own team's included) kept open beside you; recalling the ideas and writing the code again is allowed.</span><span class="ko">그 회차의 수업 슬라이드, README, 안내서, 코드 안의 설명만 참고합니다. 기존 Week 6·7 자료·AI·웹 검색은 금지합니다. 이번 프로젝트의 이전 회차 코드(우리 팀 코드 포함)를 옆에 띄워 놓고 옮겨 쓰는 것은 금지하며, 배운 개념을 떠올려 새로 작성하는 것은 괜찮습니다.</span></li>
     <li><span class="en">AI code completion (Copilot, IntelliCode, Cursor, ...) counts as AI. Open the extracted session folder itself in VS Code: its .vscode/settings.json switches completion off. Do not change it.</span><span class="ko">AI 자동완성(Copilot, IntelliCode, Cursor 등)도 AI입니다. 압축을 푼 회차 폴더 자체를 VS Code로 열면 .vscode/settings.json이 자동완성을 끕니다. 이 설정을 바꾸지 마세요.</span></li>
-    <li><span class="en">You must be able to explain every important design decision.</span><span class="ko">모든 중요한 설계 결정을 설명할 수 있어야 합니다.</span></li>
+    <li><span class="en">Both members must be able to explain the important design decisions in your code.</span><span class="ko">두 사람 모두 코드의 주요 설계를 설명할 수 있어야 합니다.</span></li>
   </ul>
 </section>
 </main>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Treasure Explorer Assignment</title>
   <link rel="stylesheet" href="globals.css?v=layout-20261222">
-  <script src="content.js?v=five-sessions-20261222"></script>
+  <script src="content.js?v=all-materials-20261225"></script>
   <style>.langBtn{background:none;border:1px solid currentColor;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:.72rem;letter-spacing:.06em;font-family:inherit;color:inherit;opacity:.65;transition:opacity .15s}.langBtn:hover{opacity:1}</style>
 </head>
 <body>
@@ -29,7 +29,7 @@
     <section class="runGuide">
       <p class="sectionCode" id="runSectionCode">RUN THE SAME AGENT ON EVERY MAP</p>
       <h2 id="runH2">Change the map argument, not the agent.</h2>
-      <p id="runDesc">Open the extracted stage folder in VS Code. Run these commands from the folder that directly contains <code>agent.py</code>, <code>maps/</code>, and <code>treasure_explorer/</code>.</p>
+      <p id="runDesc">Open the extracted session folder in VS Code. Run these commands from the folder that directly contains <code>agent.py</code>, <code>maps/</code>, and <code>treasure_explorer/</code>.</p>
       <div class="commandList">
         <div><strong id="cmdOneLabel">ONE MAP WITH VIEWER</strong><code>python -m treasure_explorer --map maps/&lt;map name&gt;.json --agent agent.py --view</code></div>
         <div><strong id="cmdCheckLabel">CHECK YOUR TODOS (NOT GRADED)</strong><code>python learning_checks.py</code></div>
@@ -41,9 +41,9 @@
       <p id="runNote"><code>--view</code> opens a local browser replay after the policy runs. The map stays fixed; use play/pause, previous/next, the turn slider and speed controls. The final map and score remain visible. <code>--delay 0.4</code> sets the 1× frame interval. Use <code>--view --terminal</code> for terminal display, or add <code>--no-clear</code> for a frame log.</p>
     </section>
     <section class="contract">
-      <p class="sectionCode" id="stageRulesLabel">STAGE RULES</p><h2 id="stageRulesH2">What changes in this assignment.</h2>
+      <p class="sectionCode" id="stageRulesLabel">SESSION RULES</p><h2 id="stageRulesH2">What changes in this assignment.</h2>
       <div class="contractGrid">
-        <div><h3 id="thisStageH3">Rules for this stage</h3><ul id="stageRules"></ul></div>
+        <div><h3 id="thisStageH3">Rules for this session</h3><ul id="stageRules"></ul></div>
         <div><h3 id="projectH3">Project-wide contract</h3><ul id="submissionRules"></ul><p><a class="repositoryCta" href="rules.html" id="rulebookLink">READ THE FULL RULEBOOK →</a></p></div>
       </div>
     </section>
@@ -58,16 +58,16 @@
       delLabel: '제출물',
       runSectionCode: '모든 맵에서 동일한 에이전트 실행',
       runH2: '에이전트가 아닌 맵 인자를 바꾸세요.',
-      runDesc: '압축을 해제한 단계 폴더를 VS Code에서 열고, <code>student_policy.py</code>, <code>maps/</code>, <code>treasure_explorer/</code>가 있는 폴더에서 아래 명령을 실행하세요. <code>python</code> 명령이 없다고 나오면 <code>py</code>(Windows)나 <code>python3</code>(macOS)를 쓰세요.',
+      runDesc: '압축을 해제한 회차 폴더를 VS Code에서 열고, <code>student_policy.py</code>, <code>maps/</code>, <code>treasure_explorer/</code>가 있는 폴더에서 아래 명령을 실행하세요. <code>python</code> 명령이 없다고 나오면 <code>py</code>(Windows)나 <code>python3</code>(macOS)를 쓰세요.',
       cmdOneLabel: '뷰어로 맵 하나 실행',
       cmdCheckLabel: 'TODO 확인 (성적과 무관)',
       cmdPsLabel: '전체 맵 · PowerShell',
       cmdBashLabel: '전체 맵 · Bash / macOS',
       cmdTestLabel: '배포 파일 변경 여부 확인',
       runNote: '<code>--view</code>는 정책 실행 후 로컬 브라우저에서 고정 맵을 재생합니다. 재생·일시정지·이전/다음·턴 슬라이더·배속을 사용하며, 마지막 맵과 최종 점수를 유지합니다. <code>--delay 0.4</code>는 기본 배속의 프레임 간격입니다. 터미널 표시는 <code>--view --terminal</code>, 프레임 로그는 <code>--no-clear</code>를 추가하세요.',
-      stageRulesLabel: '단계 규칙',
+      stageRulesLabel: '회차 규칙',
       stageRulesH2: '이 과제에서 달라지는 점',
-      thisStageH3: '이 단계의 규칙',
+      thisStageH3: '이 회차의 규칙',
       projectH3: '전체 프로젝트 계약',
       rulebookLink: '전체 규칙집 읽기 →',
       integrityLabel: '학문적 성실성',
@@ -79,16 +79,16 @@
       delLabel: 'DELIVERABLES',
       runSectionCode: 'RUN THE SAME AGENT ON EVERY MAP',
       runH2: 'Change the map argument, not the agent.',
-      runDesc: 'Open the extracted stage folder in VS Code. Run these commands from the folder that directly contains <code>student_policy.py</code>, <code>maps/</code>, and <code>treasure_explorer/</code>. If <code>python</code> is not found, use <code>py</code> (Windows) or <code>python3</code> (macOS).',
+      runDesc: 'Open the extracted session folder in VS Code. Run these commands from the folder that directly contains <code>student_policy.py</code>, <code>maps/</code>, and <code>treasure_explorer/</code>. If <code>python</code> is not found, use <code>py</code> (Windows) or <code>python3</code> (macOS).',
       cmdOneLabel: 'ONE MAP WITH VIEWER',
       cmdCheckLabel: 'CHECK YOUR TODOS (NOT GRADED)',
       cmdPsLabel: 'ALL MAPS · POWERSHELL',
       cmdBashLabel: 'ALL MAPS · BASH / MACOS',
       cmdTestLabel: 'CHECK THAT PROVIDED FILES ARE UNCHANGED',
       runNote: '<code>--view</code> opens a local browser replay after the policy runs. The map stays fixed; use play/pause, previous/next, the turn slider and speed controls. The final map and score remain visible. <code>--delay 0.4</code> sets the 1× frame interval. Use <code>--view --terminal</code> for terminal display, or add <code>--no-clear</code> for a frame log.',
-      stageRulesLabel: 'STAGE RULES',
+      stageRulesLabel: 'SESSION RULES',
       stageRulesH2: 'What changes in this assignment.',
-      thisStageH3: 'Rules for this stage',
+      thisStageH3: 'Rules for this session',
       projectH3: 'Project-wide contract',
       rulebookLink: 'READ THE FULL RULEBOOK →',
       integrityLabel: 'ACADEMIC INTEGRITY',
