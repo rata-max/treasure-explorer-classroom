@@ -23,7 +23,7 @@ window.SITE_CONTENT = {
   "noExitRule": "NO EXIT, NO SCORE",
   "missionLabel": "01 / MISSION",
   "missionTitle": "Read the map, then plan.",
-  "missionDescription": "You write a few small functions in student_policy.py. The fixed agent.py calls them, walks the bot and collects the treasures. Every session is a different kind of problem: handing in the code of an earlier session does not solve it.",
+  "missionDescription": "The goal: in the end you can solve a problem nobody has shown you before, and give reasons for your solution. You write a few small functions in student_policy.py; the fixed agent.py calls them, walks the bot and collects the treasures. Every session is a different kind of problem: the ideas carry over, finished code does not.",
   "process": [
     [
       "01",
@@ -92,7 +92,7 @@ window.SITE_CONTENT = {
     [
       "W3 THU",
       "Final presentation · 5% of the course grade",
-      "15 to 20 minutes per team, then questions: how your solution is built, your key decisions, what you used from earlier sessions, a comparison of methods, one failure case, and what each member did. Submit your slides on the LMS. The date, the deadline and the slide format are announced there. The course weights of all sessions are in the rulebook, section 06."
+      "15 to 20 minutes per team, then questions. Six points must be in it: a diagram of how the functions of your Week 3 Tuesday solution work together, your key decisions, links to earlier sessions, a comparison of two or more methods, one failure, and the contribution, reflection and limits of each member. Submit your slides on the LMS. The date, the deadline, the order and the slide format are announced there. The course weights of all sessions are in the rulebook, section 06."
     ]
   ],
   "submissionRules": [
@@ -104,8 +104,8 @@ window.SITE_CONTENT = {
     "Tests: also answer the written questions in ANSWERS in student_policy.py, in Korean or English."
   ],
   "integrityRules": [
-    "Work in a team of two. Do not share code with other teams.",
-    "Use only the introduction and the specification/API of the current session. No Week 6/7 materials, AI or web searches.",
+    "Work in a team of two. Both members must be able to explain the important design decisions in your code. Do not share code with other teams.",
+    "Use only the class slides, the README, the guides and the docstrings of the current session. No Week 6/7 materials, AI or web searches.",
     "Do not copy from earlier code of THIS project (your own team's included) kept open beside you. Recalling the ideas and writing the code again is allowed.",
     "AI code completion (Copilot, IntelliCode, Cursor, ...) counts as AI. Open the extracted session folder itself in VS Code: its .vscode/settings.json switches completion off. Do not change it.",
     "Do not publish answers before grading ends, or identify maps/seeds through hardcoding or side channels."
@@ -146,7 +146,8 @@ window.SITE_CONTENT = {
       "objectives": [
         "bfs_distances: finish the BFS frame; the neighbours of each cell are yours. One BFS gives the distance to every cell.",
         "plan_cost: the energy one plan needs.",
-        "choose_targets: a starter (nearest treasure first) is given and loses points. Find out why, then return the plan with the highest score."
+        "choose_targets: a starter (nearest treasure first) is given and loses points. Find out why, then return the plan with the highest score.",
+        "Used again from Tuesday: neighbors is now a part of BFS, route_energy becomes plan_cost, and choose_route becomes choose_targets."
       ],
       "deliverables": [
         "student_policy.py"
@@ -178,7 +179,7 @@ window.SITE_CONTENT = {
       "evaluation": {
         "label": "HIDDEN SCORE",
         "title": "Hidden maps 80 + written questions 20.",
-        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice. 10% of the overall course grade."
+        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map score counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice. 10% of the overall course grade."
       }
     },
     {
@@ -193,7 +194,8 @@ window.SITE_CONTENT = {
       "objectives": [
         "dijkstra_distances: the heap and the loop are given; the neighbour updates (TERRAIN_COST) are yours.",
         "plan_cost: the same frame as on Week 1 Thursday.",
-        "choose_targets: once plan_cost and dijkstra_distances are done, the starter (nearest treasure first) gives about 57 points. Try an idea, measure it with grade.py, keep it if the grade goes up."
+        "choose_targets: once plan_cost and dijkstra_distances are done, the starter (nearest treasure first) gives about 57 points. Try an idea, measure it with grade.py, keep it if the score goes up.",
+        "Used again: the frame of BFS (Dijkstra takes the cells in another order), the same plan_cost, and comparing plans by their score."
       ],
       "deliverables": [
         "student_policy.py"
@@ -225,7 +227,7 @@ window.SITE_CONTENT = {
       "evaluation": {
         "label": "HIDDEN SCORE",
         "title": "Hidden maps 80 + written questions 20.",
-        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice. 10% of the overall course grade; the Thursday presentation is a separate 5%."
+        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map score counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice. 10% of the overall course grade; the Thursday presentation is a separate 5%."
       }
     }
   ],
@@ -297,7 +299,7 @@ window.SITE_CONTENT_KO = {
   "noExitRule": "출구 미도달 시 점수 없음",
   "missionLabel": "01 / 임무",
   "missionTitle": "지도를 읽고, 계획을 세우고.",
-  "missionDescription": "student_policy.py에 작은 함수 몇 개를 작성합니다. 고정 파일 agent.py가 그 함수를 불러 봇을 움직이고 보물을 줍습니다. 회차마다 다른 종류의 문제라서, 앞 회차의 코드를 그대로 내면 풀리지 않습니다.",
+  "missionDescription": "목표는 아무도 풀이를 알려 주지 않은 문제를 스스로 풀고, 왜 그렇게 풀었는지 근거를 들어 설명하는 것입니다. student_policy.py에 작은 함수 몇 개를 작성하면 고정 파일 agent.py가 그 함수를 불러 봇을 움직이고 보물을 줍습니다. 회차마다 다른 종류의 문제라서, 배운 생각은 이어지지만 앞 회차의 코드를 그대로 내면 풀리지 않습니다.",
   "process": [
     [
       "01",
@@ -366,7 +368,7 @@ window.SITE_CONTENT_KO = {
     [
       "W3 THU",
       "최종 발표 · 전체 성적의 5%",
-      "팀마다 15~20분 발표 후 질문을 받습니다. 풀이의 구조, 중요한 결정, 앞 회차에서 이어 쓴 것, 방법 비교, 실패 사례 하나, 팀원별 기여를 담습니다. 발표 슬라이드는 LMS에 제출합니다. 날짜, 제출 기한, 슬라이드 형식은 LMS로 알립니다. 회차별 성적 비중은 규칙집 06에 있습니다."
+      "팀마다 15~20분 발표 후 질문을 받습니다. 여섯 가지를 반드시 담습니다: 3주차 화요일 풀이의 구조도, 중요한 결정, 앞 회차와의 연결, 두 가지 이상의 방법 비교, 실패 사례 하나, 팀원별 기여도·소감·한계. 발표 슬라이드는 LMS에 제출합니다. 날짜, 제출 기한, 순서, 슬라이드 형식은 LMS로 알립니다. 회차별 성적 비중은 규칙집 06에 있습니다."
     ]
   ],
   "submissionRules": [
@@ -378,8 +380,8 @@ window.SITE_CONTENT_KO = {
     "테스트 회차에서는 student_policy.py의 ANSWERS에 서술 문제의 답도 씁니다(한국어나 영어)."
   ],
   "integrityRules": [
-    "2인 팀으로 진행하며 다른 팀과 코드를 공유하지 않습니다.",
-    "당회차 소개 자료와 배포 명세·API만 참고합니다. 기존 Week 6·7 자료·AI·웹 검색은 금지합니다.",
+    "2인 팀으로 진행하며, 두 사람 모두 코드의 주요 설계를 설명할 수 있어야 합니다. 다른 팀과 코드를 공유하지 않습니다.",
+    "그 회차의 수업 슬라이드, README, 안내서, 코드 안의 설명만 참고합니다. 기존 Week 6·7 자료·AI·웹 검색은 금지합니다.",
     "이번 프로젝트의 이전 회차 코드(우리 팀 코드 포함)를 옆에 띄워 놓고 보면서 옮겨 쓰는 것은 금지합니다. 배운 개념을 떠올려 새로 작성하는 것은 괜찮습니다.",
     "AI 자동완성(Copilot, IntelliCode, Cursor 등)도 AI입니다. 압축을 푼 회차 폴더 자체를 VS Code로 열면 .vscode/settings.json이 자동완성을 끕니다. 이 설정을 바꾸지 마세요.",
     "채점이 끝나기 전 답안 공개, 맵·좌표·시드 하드코딩과 사이드 채널 이용은 금지합니다."
@@ -420,7 +422,8 @@ window.SITE_CONTENT_KO = {
       "objectives": [
         "bfs_distances: BFS 틀에서 칸마다 이웃 처리를 직접 작성합니다. BFS 한 번으로 모든 칸까지의 거리를 구합니다.",
         "plan_cost: 계획 하나에 드는 에너지를 계산합니다.",
-        "choose_targets: 점수를 잃는 시작 코드(가장 가까운 보물부터)가 주어집니다. 이유를 찾아 점수가 가장 높은 계획을 돌려줍니다."
+        "choose_targets: 점수를 잃는 시작 코드(가장 가까운 보물부터)가 주어집니다. 이유를 찾아 점수가 가장 높은 계획을 돌려줍니다.",
+        "화요일에서 이어지는 것: neighbors는 BFS의 일부가 되고, route_energy는 plan_cost로, choose_route는 choose_targets로 이어집니다."
       ],
       "deliverables": [
         "student_policy.py"
@@ -452,7 +455,7 @@ window.SITE_CONTENT_KO = {
       "evaluation": {
         "label": "비공개 score 평가",
         "title": "비공개 맵 80점 + 서술 문제 20점.",
-        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다. 전체 성적의 10%입니다."
+        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 점수는 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다. 전체 성적의 10%입니다."
       }
     },
     {
@@ -467,7 +470,8 @@ window.SITE_CONTENT_KO = {
       "objectives": [
         "dijkstra_distances: 힙과 반복문 틀이 주어지고, 이웃 칸 처리(TERRAIN_COST)를 직접 작성합니다.",
         "plan_cost: 1주차 목요일과 같은 틀입니다.",
-        "choose_targets: 위의 두 함수를 끝내면 시작 코드(가장 가까운 보물부터)만으로 약 57점입니다. 아이디어를 하나 넣고, grade.py로 재고, 점수가 오르면 남기세요."
+        "choose_targets: 위의 두 함수를 끝내면 시작 코드(가장 가까운 보물부터)만으로 약 57점입니다. 아이디어를 하나 넣고, grade.py로 재고, 점수가 오르면 남기세요.",
+        "이어지는 것: BFS의 틀(Dijkstra는 칸을 꺼내는 순서가 다름), 같은 plan_cost, 여러 계획을 점수로 비교하기."
       ],
       "deliverables": [
         "student_policy.py"
@@ -499,7 +503,7 @@ window.SITE_CONTENT_KO = {
       "evaluation": {
         "label": "비공개 score 평가",
         "title": "비공개 맵 80점 + 서술 문제 20점.",
-        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다. 전체 성적의 10%이며 목요일 발표는 별도 5%입니다."
+        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 점수는 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다. 전체 성적의 10%이며 목요일 발표는 별도 5%입니다."
       }
     }
   ],

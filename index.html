@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Treasure Explorer Bot Challenge</title><meta name="description" content="A three-week planning and optimization challenge."><link rel="stylesheet" href="globals.css"><script src="content.js?v=five-sessions-20261222"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Treasure Explorer Bot Challenge</title><meta name="description" content="A three-week planning and optimization challenge."><link rel="stylesheet" href="globals.css"><script src="content.js?v=all-materials-20261225"></script>
 <style>.langBtn{background:none;border:1px solid currentColor;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:.72rem;letter-spacing:.06em;font-family:inherit;color:inherit;opacity:.65;transition:opacity .15s}.langBtn:hover{opacity:1}[data-ko]{font-style:normal}</style>
 </head>
 <body><main>
@@ -30,7 +30,7 @@ function _render(c){
   for(const [id,key] of Object.entries({badge:'badge',title:'title',subtitle:'subtitle',description:'description',labHours:'labHours',energy:'initialEnergy',formula:'scoreFormula',noExit:'noExitRule',command:'command',python:'pythonVersion',submitSmall:'submission',semester:'semester',missionLabel:'missionLabel',missionTitle:'missionTitle',missionDescription:'missionDescription'})) document.getElementById(id).textContent=c[key];
   document.getElementById('process').innerHTML=c.process.map((r,i)=>`<div><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>${i<c.process.length-1?'<i>→</i>':'<i>↻</i>'}`).join('');
   document.getElementById('rules').innerHTML=c.rules.map((r,i)=>`<article><span class="ruleIcon ${['cyan','yellow','coral'][i]}">${['⌁','◆','⚡'][i]}</span><p>${r.number}</p><h3>${r.title}</h3><p>${r.text}</p></article>`).join('');
-  const L={rules:isKo?'단계 규칙':'STAGE RULES',run:isKo?'점수 확인':'SEE YOUR SCORE',practice:isKo?'연습 점수 (성적 아님)':'PRACTICE SCORE (NOT YOUR GRADE)',view:isKo?'과제 보기 →':'VIEW ASSIGNMENT →',locked:isKo?'잠김':'LOCKED'};
+  const L={rules:isKo?'회차 규칙':'SESSION RULES',run:isKo?'점수 확인':'SEE YOUR SCORE',practice:isKo?'연습 점수 (성적 아님)':'PRACTICE SCORE (NOT YOUR GRADE)',view:isKo?'과제 보기 →':'VIEW ASSIGNMENT →',locked:isKo?'잠김':'LOCKED'};
   document.getElementById('weekCards').innerHTML=c.stages.map((w,i)=>`<article class="weekCard${w.unlocked?'':' locked'}"><span>${w.week} · ${w.day}</span><h3>${w.title}</h3><p>${w.tagline}</p><div class="cardRules"><strong>${L.rules}</strong><ul>${c.stageRules[i].map(rule=>`<li>${rule}</li>`).join('')}</ul></div>${c.stageCommands[i]?`<div class="cardCommand"><strong>${c.stageCommands[i].includes('--practice')?L.practice:L.run}</strong><code>${c.stageCommands[i]}</code></div>`:''}${w.unlocked?`<a class="cardAction" href="assignment.html?stage=${i+1}">${L.view}</a>`:`<b class="cardAction">${L.locked}</b>`}</article>`).join('');
   document.getElementById('rubric').innerHTML=c.rubric.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join('');
   const T={
