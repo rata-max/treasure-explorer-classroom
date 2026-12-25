@@ -66,22 +66,22 @@ window.SITE_CONTENT = {
   "rubric": [
     [
       "W1 TUE",
-      "Public maps · Basic 60 + challenge 40",
+      "Not graded · Basic 60 + challenge 40",
       "Orientation. Six public maps made of corridors without branches, no search algorithm: read the map, walk a corridor, choose the best one. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%."
     ],
     [
       "W1 THU",
-      "Public maps · Basic 60 + challenge 40",
+      "Not graded · Basic 60 + challenge 40",
       "Exercise. Seven public maps with up to 8 treasures: write BFS, then design how to choose the treasures and their order (a starter that loses points is given). Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%."
     ],
     [
       "W2 TUE",
       "Test 1 · Hidden maps 80 + questions 20",
-      "The new rule is announced that day. Only the instructor's hidden maps count; the public maps are practice. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%; basic 60 + challenge 40, then x 0.8. The TA grades the written questions."
+      "The new rule is announced that day. 10% of the overall course grade. Only the instructor's hidden maps count; the public maps are practice. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%; basic 60 + challenge 40, then x 0.8. The TA grades the written questions."
     ],
     [
       "W2 THU",
-      "Public maps · Basic 60 + challenge 40",
+      "Not graded · Basic 60 + challenge 40",
       "Exercise. Eight public maps with mud (4) and water (7): write Dijkstra, then find a good plan. Challenge maps have 29 to 31 treasures, too many to compare every plan, so a better method scores more. Each map: escape 50% + improvement from B (simplest method) to T (best known score) 50%."
     ],
     [
@@ -92,11 +92,12 @@ window.SITE_CONTENT = {
     [
       "W3 THU",
       "Final presentation · 5% of the course grade",
-      "15 to 20 minutes per team, then questions: how your solution is built, your key decisions, what you used from earlier sessions, a comparison of methods, one failure case, and what each member did. The date and the slide format are announced on the LMS. The course weights of all sessions are in the rulebook, section 06."
+      "15 to 20 minutes per team, then questions: how your solution is built, your key decisions, what you used from earlier sessions, a comparison of methods, one failure case, and what each member did. Submit your slides on the LMS. The date, the deadline and the slide format are announced there. The course weights of all sessions are in the rulebook, section 06."
     ]
   ],
   "submissionRules": [
     "Run with --agent agent.py; edit and submit only student_policy.py. Official fixed files are used for grading.",
+    "Submit student_policy.py on the LMS before the end of that day's class. This also applies to the exercises, although they are not graded.",
     "Do not modify agent.py, policy_helpers.py, the engine, maps, tests, or configuration files.",
     "The agent must not access files, networks, subprocesses, or external packages.",
     "Write the TODO functions of student_policy.py and keep their names and arguments. You may add your own helper functions.",
@@ -177,7 +178,7 @@ window.SITE_CONTENT = {
       "evaluation": {
         "label": "HIDDEN SCORE",
         "title": "Hidden maps 80 + written questions 20.",
-        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice."
+        "text": "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40. B is the score of the simplest method, T the best score we know of. The hidden-map grade counts x 0.8. The TA grades the written questions (20 points). Public grade.py --practice is ungraded practice. 10% of the overall course grade."
       }
     },
     {
@@ -234,14 +235,14 @@ window.SITE_CONTENT = {
       "Return the whole walk: a list of cells from S to E, one step at a time.",
       "If the energy runs out before the exit, that map scores 0.",
       "Use one generic student_policy.py for all maps; no hardcoded map identification.",
-      "Official grade: grade.py. No hidden maps.",
+      "Your score: grade.py. No hidden maps. This exercise is not part of the course grade.",
       "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40."
     ],
     [
       "Finish bfs_distances (up, down, left, right, walls, map borders), then plan_cost. With both done, the given starter already runs.",
       "choose_targets: watch with --view why the starter (nearest treasure first) loses points, then design a better method. A plan must never need more energy than you have.",
       "Use one generic student_policy.py for all maps; no hardcoded map identification.",
-      "Official grade: grade.py. No hidden maps.",
+      "Your score: grade.py. No hidden maps. This exercise is not part of the course grade.",
       "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40."
     ],
     [
@@ -256,7 +257,7 @@ window.SITE_CONTENT = {
       "Challenge maps have 29 to 31 treasures: no program can check every plan. A better method scores more.",
       "10 seconds per map, and 0 points above that. You may measure the time with time.perf_counter(); stop after 7 or 8 seconds.",
       "Use one generic student_policy.py for all maps; no hardcoded map identification.",
-      "Official grade: grade.py. No hidden maps.",
+      "Your score: grade.py. No hidden maps. This exercise is not part of the course grade.",
       "Each map: escape 50% + B/T improvement 50%. Basic/challenge group weights 60/40."
     ],
     [
@@ -339,22 +340,22 @@ window.SITE_CONTENT_KO = {
   "rubric": [
     [
       "W1 TUE",
-      "공개 맵 · 기본 60 + 도전 40",
+      "성적 미반영 · 기본 60 + 도전 40",
       "OT. 갈림길 없는 통로로 된 공개 맵 6개이고 탐색 알고리즘은 없습니다. 지도를 읽고, 통로를 걷고, 가장 좋은 통로를 고릅니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%."
     ],
     [
       "W1 THU",
-      "공개 맵 · 기본 60 + 도전 40",
+      "성적 미반영 · 기본 60 + 도전 40",
       "연습. 보물이 최대 8개인 공개 맵 7개: BFS를 작성하고, 어떤 보물을 어떤 순서로 주울지 고르는 방법을 직접 설계합니다(점수를 잃는 시작 코드 제공). 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%."
     ],
     [
       "W2 TUE",
       "테스트 1 · 비공개 맵 80 + 서술 20",
-      "새 규칙은 당일 공개합니다. 교수자의 비공개 맵만 반영하며 공개 맵은 연습용입니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%, 기본 60 + 도전 40에 0.8을 곱합니다. 서술 문제는 조교가 채점합니다."
+      "새 규칙은 당일 공개합니다. 전체 성적의 10%입니다. 교수자의 비공개 맵만 반영하며 공개 맵은 연습용입니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%, 기본 60 + 도전 40에 0.8을 곱합니다. 서술 문제는 조교가 채점합니다."
     ],
     [
       "W2 THU",
-      "공개 맵 · 기본 60 + 도전 40",
+      "성적 미반영 · 기본 60 + 도전 40",
       "연습. 진흙(4)·물(7)이 있는 공개 맵 8개: Dijkstra를 작성하고 좋은 계획을 찾습니다. 도전 맵은 보물이 29~31개라 모든 계획을 비교할 수 없고, 더 좋은 방법이 더 높은 점수를 받습니다. 각 맵: 탈출 50% + B(가장 단순한 방법의 점수)에서 T(아는 최고 점수)까지의 개선 50%."
     ],
     [
@@ -365,11 +366,12 @@ window.SITE_CONTENT_KO = {
     [
       "W3 THU",
       "최종 발표 · 전체 성적의 5%",
-      "팀마다 15~20분 발표 후 질문을 받습니다. 풀이의 구조, 중요한 결정, 앞 회차에서 이어 쓴 것, 방법 비교, 실패 사례 하나, 팀원별 기여를 담습니다. 날짜와 슬라이드 형식은 LMS로 알립니다. 회차별 성적 비중은 규칙집 06에 있습니다."
+      "팀마다 15~20분 발표 후 질문을 받습니다. 풀이의 구조, 중요한 결정, 앞 회차에서 이어 쓴 것, 방법 비교, 실패 사례 하나, 팀원별 기여를 담습니다. 발표 슬라이드는 LMS에 제출합니다. 날짜, 제출 기한, 슬라이드 형식은 LMS로 알립니다. 회차별 성적 비중은 규칙집 06에 있습니다."
     ]
   ],
   "submissionRules": [
     "실행은 --agent agent.py, 수정·제출은 student_policy.py 하나입니다. 공식 고정 파일로 재실행합니다.",
+    "student_policy.py는 당일 강의시간 안에 LMS에 제출합니다. 연습 회차는 성적에 들어가지 않지만 똑같이 제출합니다.",
     "agent.py, policy_helpers.py, 엔진, 맵, 테스트, 설정 파일은 수정하지 마세요.",
     "에이전트는 파일, 네트워크, 서브프로세스, 외부 패키지에 접근해서는 안 됩니다.",
     "student_policy.py의 TODO 함수를 작성하고, 함수 이름과 인자는 바꾸지 않습니다. 필요한 보조 함수는 추가해도 됩니다.",
@@ -450,7 +452,7 @@ window.SITE_CONTENT_KO = {
       "evaluation": {
         "label": "비공개 score 평가",
         "title": "비공개 맵 80점 + 서술 문제 20점.",
-        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다."
+        "text": "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다. B는 가장 단순한 방법의 점수, T는 우리가 아는 최고 점수입니다. 비공개 맵 성적은 × 0.8로 반영합니다. 서술 문제 20점은 조교가 채점합니다. 공개 grade.py --practice는 성적과 무관한 연습입니다. 전체 성적의 10%입니다."
       }
     },
     {
@@ -507,14 +509,14 @@ window.SITE_CONTENT_KO = {
       "걸을 칸을 전부 돌려줍니다: S부터 E까지 한 칸씩 이어진 목록.",
       "출구에 닿기 전에 에너지가 떨어지면 그 맵은 0점입니다.",
       "모든 맵에 같은 student_policy.py를 사용합니다. 맵 식별 하드코딩 금지.",
-      "공식 성적은 grade.py. 비공개 맵 없음.",
+      "점수 확인은 grade.py. 비공개 맵 없음. 이 연습은 성적에 들어가지 않습니다.",
       "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다."
     ],
     [
       "bfs_distances의 이웃 처리(상하좌우, 벽, 맵 범위)를 작성하고 plan_cost를 작성합니다. 둘을 끝내면 주어진 시작 코드가 동작합니다.",
       "choose_targets: 시작 코드(가장 가까운 보물부터)가 왜 점수를 잃는지 --view로 찾고 더 나은 방법을 설계합니다. 가진 에너지보다 많이 드는 계획은 안 됩니다.",
       "모든 맵에 같은 student_policy.py를 사용합니다. 맵 식별 하드코딩 금지.",
-      "공식 성적은 grade.py. 비공개 맵 없음.",
+      "점수 확인은 grade.py. 비공개 맵 없음. 이 연습은 성적에 들어가지 않습니다.",
       "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다."
     ],
     [
@@ -529,7 +531,7 @@ window.SITE_CONTENT_KO = {
       "도전 맵은 보물 29~31개: 어떻게 짜도 모든 계획을 볼 수 없습니다. 더 좋은 방법이 더 높은 점수를 받습니다.",
       "맵마다 10초이고 넘기면 0점입니다. time.perf_counter()로 시간을 재도 되며, 7~8초 안에 끝내세요.",
       "모든 맵에 같은 student_policy.py를 사용합니다. 맵 식별 하드코딩 금지.",
-      "공식 성적은 grade.py. 비공개 맵 없음.",
+      "점수 확인은 grade.py. 비공개 맵 없음. 이 연습은 성적에 들어가지 않습니다.",
       "각 맵: 탈출 50% + B·T 개선 50%. 기본/도전 그룹 비중은 60/40입니다."
     ],
     [
